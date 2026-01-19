@@ -1,0 +1,184 @@
+[
+  {
+    "id": 2,
+    "title": "Licensed Soft Bike",
+    "description": "{{$randomProductDescription}}",
+    "code": "l-713",
+    "price": 735,
+    "status": false,
+    "stock": 28,
+    "category": "Sports",
+    "thumbnails": [
+      "http://placeimg.com/640/480",
+      "http://placeimg.com/640/480"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Unbranded Granite Shirt",
+    "description": "{{$randomProductDescription}}",
+    "code": "z-453",
+    "price": 312,
+    "status": true,
+    "stock": 958,
+    "category": "Clothing",
+    "thumbnails": [
+      "http://placeimg.com/640/480",
+      "http://placeimg.com/640/480"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Handmade Soft Salad",
+    "description": "{{$randomProductDescription}}",
+    "code": "1-231",
+    "price": 254,
+    "status": true,
+    "stock": 164,
+    "category": "Sports",
+    "thumbnails": [
+      "http://placeimg.com/640/480",
+      "http://placeimg.com/640/480"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Rustic Steel Mouse",
+    "description": "{{$randomProductDescription}}",
+    "code": "y-344",
+    "price": 273,
+    "status": false,
+    "stock": 507,
+    "category": "Movies",
+    "thumbnails": [
+      "http://placeimg.com/640/480",
+      "http://placeimg.com/640/480"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Refined Steel Sausages",
+    "description": "{{$randomProductDescription}}",
+    "code": "5-616",
+    "price": 835,
+    "status": false,
+    "stock": 786,
+    "category": "Computers",
+    "thumbnails": [
+      "http://placeimg.com/640/480",
+      "http://placeimg.com/640/480"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Handmade Soft Cheese",
+    "description": "{{$randomProductDescription}}",
+    "code": "e-755",
+    "price": 330,
+    "status": false,
+    "stock": 684,
+    "category": "Home",
+    "thumbnails": [
+      "http://placeimg.com/640/480",
+      "http://placeimg.com/640/480"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Tasty Frozen Ball",
+    "description": "{{$randomProductDescription}}",
+    "code": "b-716",
+    "price": 400,
+    "status": true,
+    "stock": 111,
+    "category": "Jewelery",
+    "thumbnails": [
+      "http://placeimg.com/640/480",
+      "http://placeimg.com/640/480"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Practical Plastic Bacon",
+    "description": "{{$randomProductDescription}}",
+    "code": "o-340",
+    "price": 915,
+    "status": false,
+    "stock": 118,
+    "category": "Clothing",
+    "thumbnails": [
+      "http://placeimg.com/640/480",
+      "http://placeimg.com/640/480"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Handcrafted Concrete Computer",
+    "description": "{{$randomProductDescription}}",
+    "code": "j-190",
+    "price": 608,
+    "status": false,
+    "stock": 590,
+    "category": "Clothing",
+    "thumbnails": [
+      "http://placeimg.com/640/480",
+      "http://placeimg.com/640/480"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Tasty Cotton Towels",
+    "description": "{{$randomProductDescription}}",
+    "code": "p-846",
+    "price": 857,
+    "status": true,
+    "stock": 159,
+    "category": "Jewelery",
+    "thumbnails": [
+      "http://placeimg.com/640/480",
+      "http://placeimg.com/640/480"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Ergonomic Granite Tuna",
+    "description": "{{$randomProductDescription}}",
+    "code": "g-274",
+    "price": 933,
+    "status": false,
+    "stock": 906,
+    "category": "Home",
+    "thumbnails": [
+      "http://placeimg.com/640/480",
+      "http://placeimg.com/640/480"
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Generic Rubber Computer",
+    "description": "{{$randomProductDescription}}",
+    "code": "q-669",
+    "price": 72,
+    "status": true,
+    "stock": 755,
+    "category": "Electronics",
+    "thumbnails": [
+      "http://placeimg.com/640/480",
+      "http://placeimg.com/640/480"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Small Metal Gloves",
+    "description": "{{$randomProductDescription}}",
+    "code": "q-448",
+    "price": 498,
+    "status": true,
+    "stock": 350,
+    "category": "Health",
+    "thumbnails": [
+      "http://placeimg.com/640/480",
+      "http://placeimg.com/640/480"
+    ]
+  }
+]
