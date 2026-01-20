@@ -117,12 +117,5 @@ export class ProductManager {
   }
 
 
-
-
-
-
-
-
-
   
 } // finc clase product manager

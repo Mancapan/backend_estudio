@@ -8,7 +8,7 @@ import { CartManager } from "../managers/cartManager.js";
 import { ProductManager } from "../managers/productManager.js";
 
 const router = Router();
-
+// rutas para almacenar en CARPETA DATA
 const cartsPath = path.resolve("src/data/carts.json");
 const productsPath = path.resolve("src/data/products.json");
 
@@ -44,7 +44,7 @@ router.get("/:cid", async (req, res) => {
   }
 });
 
-// POST /api/carts/:cid/product/:pid -> agregar producto (o incrementar cantidad)
+// POST /api/carts/:cid/product/:pid -> agregar producto o aumentar cantidad productos carrito
 router.post("/:cid/product/:pid", async (req, res) => {
   try {
     const cid = Number(req.params.cid);
@@ -54,7 +54,6 @@ router.post("/:cid/product/:pid", async (req, res) => {
       return res.status(400).json({ status: "error", error: "cid y pid deben ser numéricos" });
     }
 
-    // Validación recomendada: el producto debe existir
     const product = await productManager.getProductById(pid);
     if (!product) {
       return res.status(404).json({ status: "error", error: "Producto no existe" });

@@ -13,7 +13,7 @@ app.use("/api/carts",cartsRouter);
 
 // ruta para pruebaq para mostar en POSTMAN
 app.get("/", (req, res) => {
-  res.send("A Entregable 1 coder-house = API funcionando: /api/products y /api/carts");
+  res.send("Entregable 1 coder-house = API funcionando: /api/products y /api/carts");
 });
 
 app.listen(PORT,()=>{

@@ -80,13 +80,14 @@ async getCartById(id){
     return cart;
   }
 
-// detalle de carts con products
+// detalle de carritos con productos
 async getCartProductsDetailed(cid, productManager) {
   const carts = await this._readFile();
 
   const cart = carts.find(c => c.id === cid);
   if (!cart) return null;
 
+  // efectuamos multiples promesas (operaciones asyncronas) y obtenemos resultados juntos
   const detailedProducts = await Promise.all(
     cart.products.map(async item => {
       const product = await productManager.getProductById(item.product);
