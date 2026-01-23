@@ -180,5 +180,55 @@
       "http://placeimg.com/640/480",
       "http://placeimg.com/640/480"
     ]
+  },
+  {
+    "id": 15,
+    "title": "Handmade Wooden Tuna",
+    "description": "{{$randomProductDescription}}",
+    "code": "e-541",
+    "price": 400,
+    "status": true,
+    "stock": 533,
+    "category": "Books",
+    "thumbnails": [
+      "http://placeimg.com/640/480",
+      "http://placeimg.com/640/480"
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Sleek Soft Hat",
+    "description": "{{$randomProductDescription}}",
+    "code": "o-796",
+    "price": 444,
+    "status": true,
+    "stock": 252,
+    "category": "Outdoors",
+    "thumbnails": [
+      "http://placeimg.com/640/480",
+      "http://placeimg.com/640/480"
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Sleek Concrete Bacon",
+    "description": "{{$randomProductDescription}}",
+    "code": "879",
+    "price": 804,
+    "status": true,
+    "stock": 619,
+    "category": "Kids",
+    "thumbnails": []
+  },
+  {
+    "id": 18,
+    "title": "Intelligent Steel Bacon",
+    "description": "{{$randomProductDescription}}",
+    "code": "962",
+    "price": 786,
+    "status": true,
+    "stock": 933,
+    "category": "Clothing",
+    "thumbnails": []
   }
 ]

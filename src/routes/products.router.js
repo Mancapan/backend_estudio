@@ -5,6 +5,7 @@ Enrutador de producst usando express.router() y verbos http get-post-put
 import { Router } from "express";
 import path from 'path';
 import { ProductManager } from "../managers/productManager.js";
+import upload from "../middlewares/multer.js"; // upload midleware multer, para subidas de archivos al servidor
 
 const router = Router();
 
@@ -47,9 +48,24 @@ return res.status(500).json({ status: "error", error: error.message });
 
 // POST /api/products -> creamos producto
 
-router.post("/", async (req,res)=>{
+/**
+ * Usamos middleware multer para subir imagen al servidor upload.single('image')
+ * 
+ *  IMPORTANTE:
+ * El nombre 'image' DEBE coincidir exactamente con el
+ * key del archivo enviado en Postman o frontend.
+ * 
+ * 
+ */
+
+
+router.post("/", upload.single('image'),async (req,res)=>{
 try {
-const newProduct = await productManager.addProduct(req.body);
+const newProduct = await productManager.addProduct({
+  
+  ...req.body,
+  image: req.file.path
+});
 res.status(201).json({status:"success",payload:newProduct});  
     
 } catch (error) {
