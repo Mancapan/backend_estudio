@@ -4,8 +4,8 @@ Enrutador de carts usando express.router() y verbos http get-post-put
 
 import { Router } from "express";
 import path from "path";
-import { CartManager } from "../managers/cartManager.js";
-import { ProductManager } from "../managers/productManager.js";
+import { CartManager } from "../../managers/cartManager.js";
+import { ProductManager } from "../../managers/productManager.js";
 
 const router = Router();
 // rutas para almacenar en CARPETA DATA

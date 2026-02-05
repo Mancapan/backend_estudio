@@ -4,8 +4,8 @@ Enrutador de producst usando express.router() y verbos http get-post-put
 
 import { Router } from "express";
 import path from 'path';
-import { ProductManager } from "../managers/productManager.js";
-import upload from "../middlewares/multer.js"; // upload midleware multer, para subidas de archivos al servidor
+import { ProductManager } from "../../managers/productManager.js";
+import upload from "../../middlewares/multer.js"; // upload midleware multer, para subidas de archivos al servidor
 
 const router = Router();
 
@@ -73,6 +73,8 @@ return res.status(400).json({ status: "error", error: error.message });
 }
 
 });
+
+
 
 // PUT /api/products/:pid -> actualizamos los campos enviados (sin tocar id)
 router.put("/:pid", async (req, res) => {

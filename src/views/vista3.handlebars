@@ -1,0 +1,333 @@
+<div class="container">
+  <!-- Header -->
+  <header class="page-header">
+    <h1>👥 Gestión de Usuarios</h1>
+    <div class="stats">
+      <div class="stat-card">
+        <span class="stat-number">{{totalUsuarios}}</span>
+        <span class="stat-label">Total Usuarios</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">{{usuariosActivos}}</span>
+        <span class="stat-label">Activos</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tabla de usuarios -->
+  <div class="usuarios-grid">
+    {{#each usuarios}}
+      <div class="usuario-card {{#unless this.activo}}inactivo{{/unless}}">
+        <div class="usuario-header">
+          <img src="{{this.avatar}}" alt="{{this.nombre}}" class="avatar">
+          <div class="usuario-info">
+            <h3>{{this.nombre}}</h3>
+            <p class="email">{{this.email}}</p>
+          </div>
+          <span class="badge badge-{{this.rol}}">{{this.rol}}</span>
+        </div>
+        
+        <div class="usuario-body">
+          <div class="info-row">
+            <span class="label">📍 Ciudad:</span>
+            <span class="value">{{this.ciudad}}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">🎂 Edad:</span>
+            <span class="value">{{this.edad}} años</span>
+          </div>
+          <div class="info-row">
+            <span class="label">📊 Estado:</span>
+            <span class="value">
+              {{#if this.activo}}
+                <span class="status activo">✓ Activo</span>
+              {{else}}
+                <span class="status inactivo">✗ Inactivo</span>
+              {{/if}}
+            </span>
+          </div>
+        </div>
+
+        <div class="usuario-footer">
+          <a href="/usuarios/{{this.id}}" class="btn btn-primary">Ver Detalle</a>
+          <button class="btn btn-secondary">Editar</button>
+          {{#if this.activo}}
+            <button class="btn btn-danger">Desactivar</button>
+          {{else}}
+            <button class="btn btn-success">Activar</button>
+          {{/if}}
+        </div>
+      </div>
+    {{else}}
+      <div class="no-data">
+        <p>😔 No hay usuarios registrados</p>
+      </div>
+    {{/each}}
+  </div>
+</div>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .page-header {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+
+  .page-header h1 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 20px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 20px;
+  }
+
+  .stat-card {
+    flex: 1;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+
+  /* Grid de usuarios */
+  .usuarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+  }
+
+  .usuario-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .usuario-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+
+  .usuario-card.inactivo {
+    opacity: 0.6;
+    filter: grayscale(0.5);
+  }
+
+  /* Header de la card */
+  .usuario-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+  }
+
+  .avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid white;
+    object-fit: cover;
+  }
+
+  .usuario-info h3 {
+    color: white;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+  }
+
+  .email {
+    color: rgba(255,255,255,0.9);
+    font-size: 0.9rem;
+  }
+
+  .badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  .badge-admin {
+    background: #ff6b6b;
+    color: white;
+  }
+
+  .badge-moderador {
+    background: #4ecdc4;
+    color: white;
+  }
+
+  .badge-usuario {
+    background: #95e1d3;
+    color: #333;
+  }
+
+  /* Body de la card */
+  .usuario-body {
+    padding: 20px;
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .info-row:last-child {
+    border-bottom: none;
+  }
+
+  .label {
+    font-weight: 600;
+    color: #666;
+  }
+
+  .value {
+    color: #333;
+  }
+
+  .status {
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+
+  .status.activo {
+    background: #d4edda;
+    color: #155724;
+  }
+
+  .status.inactivo {
+    background: #f8d7da;
+    color: #721c24;
+  }
+
+  /* Footer de la card */
+  .usuario-footer {
+    padding: 15px 20px;
+    background: #f8f9fa;
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+
+  .btn-primary {
+    background: #667eea;
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: #5568d3;
+  }
+
+  .btn-secondary {
+    background: #6c757d;
+    color: white;
+  }
+
+  .btn-secondary:hover {
+    background: #5a6268;
+  }
+
+  .btn-danger {
+    background: #dc3545;
+    color: white;
+  }
+
+  .btn-danger:hover {
+    background: #c82333;
+  }
+
+  .btn-success {
+    background: #28a745;
+    color: white;
+  }
+
+  .btn-success:hover {
+    background: #218838;
+  }
+
+  /* No data */
+  .no-data {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px;
+    background: white;
+    border-radius: 15px;
+    color: #999;
+    font-size: 1.2rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .usuarios-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stats {
+      flex-direction: column;
+    }
+
+    .page-header h1 {
+      font-size: 1.8rem;
+    }
+  }
+</style>
